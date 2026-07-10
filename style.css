@@ -1,0 +1,331 @@
+/* ==========================================================================
+   1. PALETA QUÂNTICA E ADAPTAÇÃO GLOBAL
+   ========================================================================== */
+:root {
+    --quantum-purple: #7000ff;
+    --quantum-pink: #ff007f;
+    --quantum-cyan: #00f0ff;
+    --quantum-green: #00ff66;
+    --glass-fluid: rgba(14, 7, 34, 0.65); /* Fundo ligeiramente mais escuro para ler melhor */
+    --border-plasma: rgba(112, 0, 255, 0.4);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif; /* Troca para uma fonte mais limpa e legível */
+}
+
+body {
+    background-color: #03010a;
+    color: #ebdfff;
+    min-height: 100vh;
+    padding: 30px 15px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* Rede Laser de Fundo */
+.quantum-core {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    z-index: -2;
+    pointer-events: none;
+}
+
+.laser-grid {
+    position: absolute; width: 100%; height: 100%;
+    background-image: 
+        linear-gradient(rgba(112, 0, 255, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(112, 0, 255, 0.04) 1px, transparent 1px);
+    background-size: 40px 40px;
+}
+
+.energy-pulse {
+    position: absolute;
+    width: 450px; height: 450px;
+    background: radial-gradient(circle, rgba(255, 0, 127, 0.06) 0%, transparent 70%);
+    top: -150px; left: -150px;
+    filter: blur(60px);
+    animation: warpDrive 12s ease-in-out infinite alternate;
+}
+
+@keyframes warpDrive {
+    0% { transform: translate(0, 0) scale(1); }
+    100% { transform: translate(20vw, 15vh) scale(1.2); }
+}
+
+/* Cabeçalho Reativo */
+.cyber-header {
+    text-align: center;
+    margin-bottom: 35px;
+    width: 100%;
+    max-width: 800px;
+}
+
+.system-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.75rem;
+    font-weight: bold;
+    color: var(--quantum-cyan);
+    border: 1px solid rgba(0, 240, 255, 0.25);
+    padding: 6px 12px;
+    border-radius: 4px;
+    background: rgba(0, 240, 255, 0.03);
+    letter-spacing: 1px;
+    margin-bottom: 15px;
+}
+
+.pulse-node {
+    width: 6px; height: 6px; background: var(--quantum-cyan); border-radius: 50%;
+    box-shadow: 0 0 10px var(--quantum-cyan);
+    animation: beacon 1s ease-in-out infinite alternate;
+}
+
+@keyframes beacon { 100% { transform: scale(1.6); opacity: 0.3; } }
+
+.quantum-title {
+    font-size: 2.2rem;
+    font-weight: 900;
+    letter-spacing: -1px;
+    color: #fff;
+    text-shadow: 0 0 20px rgba(112,0,255,0.5);
+    line-height: 1.2;
+}
+
+.quantum-title span {
+    color: transparent;
+    -webkit-text-stroke: 1px #fff;
+}
+
+.cyber-subtitle {
+    color: #8c7ba6;
+    font-size: 0.9rem;
+    margin-top: 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* Abas Quânticas Modificadas (CABEÇA E CORPO) */
+.quantum-tabs {
+    display: flex;
+    flex-direction: row;
+    gap: 10px;
+    background: rgba(14, 5, 33, 0.9);
+    border: 2px solid var(--border-plasma);
+    padding: 6px;
+    border-radius: 10px;
+    margin-bottom: 35px;
+    width: 100%;
+    max-width: 550px;
+}
+
+.tab-trigger {
+    flex: 1;
+    background: transparent; border: none;
+    color: #8c7ba6; padding: 16px 10px;
+    font-size: 0.95rem; font-weight: bold; /* Fonte maior nas abas */
+    cursor: pointer; border-radius: 6px;
+    position: relative; overflow: hidden;
+    transition: all 0.3s;
+    text-align: center;
+    letter-spacing: 1px;
+}
+
+.tab-trigger.active {
+    color: #fff;
+    background: rgba(112, 0, 255, 0.4);
+    border: 1px solid rgba(112, 0, 255, 0.6);
+}
+
+.tab-scanner {
+    display: none;
+    position: absolute; top: 0; left: 0; width: 100%; height: 3px;
+    background: linear-gradient(90deg, transparent, var(--quantum-cyan), transparent);
+}
+
+.tab-trigger.active .tab-scanner {
+    display: block;
+    animation: scanLine 2s linear infinite;
+}
+
+@keyframes scanLine { 0% { top: 0%; } 50% { top: 100%; } 100% { top: 0%; } }
+
+.quantum-viewport {
+    display: none; width: 100%; max-width: 1350px;
+}
+
+.quantum-viewport.active {
+    display: block;
+    animation: bootSequence 0.4s ease-out forwards;
+}
+
+@keyframes bootSequence {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ==========================================================================
+   2. MALHA AUTO-ADAPTÁVEL COM TEXTOS GRANDES
+   ========================================================================== */
+.matrix-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); /* Caixas ligeiramente maiores */
+    gap: 25px;
+    width: 100%;
+}
+
+.cyber-capsule {
+    height: 420px; /* Aumentado para acomodar o texto grande sem apertar */
+    perspective: 1500px;
+    position: relative;
+    width: 100%;
+}
+
+.capsule-scanner {
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    border-radius: 16px; pointer-events: none; opacity: 0;
+    background: linear-gradient(rgba(112, 0, 255, 0.12), transparent);
+    transition: opacity 0.3s; z-index: 1;
+}
+
+.cyber-capsule:hover .capsule-scanner { opacity: 1; }
+
+.capsule-inner {
+    position: relative; width: 100%; height: 100%;
+    transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+    transform-style: preserve-3d;
+}
+
+.cyber-capsule.flipped .capsule-inner { transform: rotateY(180deg); }
+
+.face {
+    position: absolute; width: 100%; height: 100%;
+    -webkit-backface-visibility: hidden; backface-visibility: hidden;
+    padding: 30px 22px; border-radius: 16px;
+    background: var(--glass-fluid);
+    border: 2px solid var(--border-plasma);
+    backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    display: flex; flex-direction: column;
+    justify-content: space-between; align-items: center;
+}
+
+.node-glow, .node-glow-green {
+    position: absolute; top: 0; left: 50%; width: 50px; height: 1px;
+    transform: translateX(-50%); transition: all 0.4s;
+}
+.node-glow { background: var(--quantum-pink); box-shadow: 0 0 12px 2px var(--quantum-pink); }
+.node-glow-green { background: var(--quantum-green); box-shadow: 0 0 12px 2px var(--quantum-green); }
+
+.cyber-capsule:hover .node-glow { width: 75%; background: var(--quantum-cyan); box-shadow: 0 0 15px 2px var(--quantum-cyan); }
+.cyber-capsule:hover .node-glow-green { width: 75%; background: #fff; box-shadow: 0 0 15px 2px var(--quantum-green); }
+
+.face.back {
+    transform: rotateY(180deg);
+    background: #080318;
+    border: 2px solid var(--quantum-purple);
+    align-items: flex-start;
+}
+
+.capsule-meta { font-size: 0.75rem; color: #9c8bb5; align-self: flex-start; }
+.hologram-icon { font-size: 3.2rem; margin: 5px 0; }
+.face h2 { font-size: 1.8rem; color: #fff; font-weight: bold; text-align: center; } /* Título da tag bem visível */
+
+.tech-lines { width: 100%; display: flex; flex-direction: column; gap: 4px; }
+.tech-lines span { height: 1px; background: rgba(112, 0, 255, 0.25); width: 100%; display: block; }
+.tech-lines span:nth-child(2) { width: 40%; background: rgba(255, 0, 127, 0.25); }
+
+.touch-prompt {
+    font-size: 0.8rem; font-weight: bold; color: var(--quantum-cyan); border-top: 1px solid rgba(255,255,255,0.06); width: 100%; text-align: center; padding-top: 12px; letter-spacing: 0.5px;
+}
+
+/* TEXTOS TRASEIROS AUMENTADOS PARA FACILITAR LEITURA */
+.face h3 { font-size: 1.35rem; color: #fff; margin-bottom: 8px; font-weight: bold; }
+.face p { font-size: 1.05rem; line-height: 1.5; color: #ebdfff; } /* Texto principal muito mais nítido */
+
+.warning-terminal {
+    background: rgba(255, 0, 127, 0.05);
+    border: 1px solid rgba(255, 0, 127, 0.3);
+    padding: 14px; border-radius: 8px; width: 100%; margin-top: auto;
+}
+.warning-terminal.status-green {
+    background: rgba(0, 255, 102, 0.05);
+    border: 1px solid rgba(0, 255, 102, 0.3);
+}
+.term-alert { font-size: 0.75rem; font-weight: bold; color: var(--quantum-pink); display: block; margin-bottom: 4px; letter-spacing: 0.5px; }
+.status-green .term-alert { color: var(--quantum-green); }
+.warning-terminal p { font-size: 0.9rem; color: #ffb3b3; line-height: 1.4; } /* Avisos bem legíveis */
+.status-green .warning-terminal p { color: #b3ffd6; }
+
+/* ==========================================================================
+   3. DESIGN DO RODAPÉ (FOOTER)
+   ========================================================================== */
+.cyber-footer {
+    width: 100%;
+    max-width: 1350px;
+    margin-top: 60px;
+    padding: 20px 10px;
+    text-align: center;
+}
+
+.footer-line {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--border-plasma), transparent);
+    width: 100%;
+    margin-bottom: 20px;
+}
+
+.student-info {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.student-name {
+    font-size: 1.1rem;
+    font-weight: bold;
+    color: #fff;
+    letter-spacing: 1px;
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+}
+
+.student-institution {
+    font-size: 0.9rem;
+    color: var(--quantum-cyan);
+    letter-spacing: 0.5px;
+}
+
+.student-class {
+    font-size: 1rem;
+    font-weight: bold;
+    color: var(--quantum-pink);
+}
+
+/* ==========================================================================
+   4. MEDIA QUERIES (ADAPTAÇÃO AUTOMÁTICA PARA TELAS)
+   ========================================================================== */
+@media (min-width: 768px) {
+    body { padding: 50px 30px; }
+    .quantum-title { font-size: 3.2rem; }
+    .cyber-subtitle { font-size: 1.05rem; }
+    .tab-trigger { font-size: 1.1rem; padding: 16px; }
+    
+    .student-info {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        padding: 0 10px;
+    }
+    .student-info p { margin-bottom: 0; }
+}
+
+@media (min-width: 1024px) {
+    .quantum-title { font-size: 4rem; letter-spacing: -2px; }
+    .matrix-grid { gap: 30px; }
+}
